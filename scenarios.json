@@ -1,0 +1,51 @@
+{
+  "method": "EphemerisOccultations",
+  "scenarios": {
+    "global-mars": {
+      "question": "When did the Moon pass in front of Mars in December 2022?",
+      "read": "Read the event and location of the global maximum.",
+      "show": [
+        "object",
+        "event",
+        "maximumLocation"
+      ],
+      "parameters": {
+        "time": "2022-12-01T00:00:00Z",
+        "objectName": "Mars",
+        "operation": "Next",
+        "maxDays": 30
+      }
+    },
+    "previous-mars": {
+      "question": "How do I search back from the end of December?",
+      "read": "Check the event returned by a previous-event search.",
+      "show": [
+        "object",
+        "event"
+      ],
+      "parameters": {
+        "time": "2022-12-16T00:00:00Z",
+        "objectName": "Mars",
+        "operation": "Previous",
+        "maxDays": 30
+      }
+    },
+    "local-mars": {
+      "question": "Could an observer near Los Angeles see an event in that December window?",
+      "read": "Look for local contacts. A null event means no local match was found in the search window.",
+      "show": [
+        "object",
+        "event",
+        "contacts"
+      ],
+      "parameters": {
+        "time": "2022-12-01T00:00:00Z",
+        "objectName": "Mars",
+        "operation": "Next",
+        "maxDays": 30,
+        "latitude": 34.05,
+        "longitude": -118.24
+      }
+    }
+  }
+}
