@@ -1,18 +1,80 @@
-# VedAstro Ephemeris · Lunar Occultation Times & Contacts
+# 🌑 Lunar Occultations · VedAstro Ephemeris
 
-Find when the Moon passes in front of a planet or fixed star, globally or from a particular location. Each example uses an official VedAstro SDK and runs on the public API free tier.
+![The December 2022 Moon and Mars occultation timeline](./docs/example.png)
 
-[Open the API builder](https://vedastro.org/Swiss-Ephemeris-Lunar-Occultation-Times-Free-API-Builder.html) · [Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS)
+Find when the Moon passes in front of a planet or star. Search event dates, inspect contact times, and try local searches with VedAstro SDK examples.
 
-## Pick a scenario
+**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Lunar-Occultation-Times-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
-| Scenario | What it answers | What to read |
-| --- | --- | --- |
-| `global-mars` | When did the Moon pass in front of Mars in December 2022? | Read the event and location of the global maximum. |
-| `previous-mars` | How do I search back from the end of December? | Check the event returned by a previous-event search. |
-| `local-mars` | Could an observer near Los Angeles see an event in that December window? | Look for local contacts. A null event means no local match was found in the search window. |
+## 🚀 Run an example
 
-For the first scenario, the SDK calls `EphemerisOccultations` with the following parameters. Edit [scenarios.json](scenarios.json) to try your own inputs. Times with a trailing `Z` are in UTC.
+Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
+
+**Python 3.10+** · Activate a virtual environment before installing.
+
+```sh
+python -m pip install -r requirements.txt
+python run.py global-mars
+```
+
+**Node.js 22+**
+
+```sh
+npm ci
+node run.cjs global-mars
+```
+
+The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
+
+## 🎯 Pick a scenario
+
+1. **When did the Moon pass in front of Mars in December 2022?**
+   Run `global-mars`. Read the event and location of the global maximum.
+
+2. **How do I search back from the end of December?**
+   Run `previous-mars`. Check the event returned by a previous-event search.
+
+3. **Could an observer near Los Angeles see an event in that December window?**
+   Run `local-mars`. Look for local contacts. A null event means no local match was found in the search window.
+
+4. **Can I find the Mars occultation when I start my search weeks earlier?**
+   Run `longer-search`. Compare the event with the shorter search. The search window must cover the date.
+
+5. **What did the Mars occultation look like near its maximum?**
+   Run `before-the-event`. Read the obscuration fraction and other instantaneous attributes for this time.
+
+Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
+
+## 📊 Read a result
+
+**When did the Moon pass in front of Mars in December 2022?**
+
+Read the event and location of the global maximum. Here is a shortened result from the live API. Decimals are rounded for readability.
+
+```json
+{
+  "object": "Mars",
+  "event": {
+    "utc": {
+      "year": 2022,
+      "month": 12,
+      "day": 8,
+      "hour": 4,
+      "minute": 14,
+      "second": 13.34909
+    }
+  },
+  "maximumLocation": {
+    "longitudeDegrees": -77.81975104,
+    "latitudeDegrees": 60.30584229
+  }
+}
+```
+
+<details>
+<summary>See the inputs for this request</summary>
+
+The SDK calls `EphemerisOccultations` with these inputs.
 
 ```json
 {
@@ -23,29 +85,12 @@ For the first scenario, the SDK calls `EphemerisOccultations` with the following
 }
 ```
 
-## Run it with an SDK
+</details>
 
-Run the commands from this repository. Replace `global-mars` with any scenario name from the table. The scripts print the relevant fields from the response.
+## 🧰 More SDKs
 
-### Python
-
-Use Python 3.10 or later. Activate a virtual environment before installing.
-
-```sh
-python -m pip install -r requirements.txt
-python run.py global-mars
-```
-
-### Node.js
-
-Use Node.js 22 or later.
-
-```sh
-npm ci
-node run.cjs global-mars
-```
-
-### Java
+<details>
+<summary>Java</summary>
 
 Use JDK 21 and Git. Set `JAVA_HOME` to your JDK. On Windows, enter `.sdk-java`, run `.\mvnw.cmd -DskipTests package`, then return to the example directory for the `java` command.
 
@@ -56,7 +101,10 @@ git -C .sdk-java checkout --detach ecc37ecdf4f4ecfe9f05a39e83f929fea062ca5d
 java --class-path .sdk-java/target/vedastro-1.0.0.jar Run.java global-mars
 ```
 
-### Go
+</details>
+
+<details>
+<summary>Go</summary>
 
 Use Go 1.26 or later.
 
@@ -65,7 +113,10 @@ go mod download
 go run . global-mars
 ```
 
-### Dart
+</details>
+
+<details>
+<summary>Dart</summary>
 
 Use Dart 3 and Git.
 
@@ -74,7 +125,10 @@ dart pub get
 dart run run.dart global-mars
 ```
 
-### PHP
+</details>
+
+<details>
+<summary>PHP</summary>
 
 Use PHP 8.1 or later with the OpenSSL extension enabled and Git.
 
@@ -84,4 +138,8 @@ git -C .sdk-php checkout --detach 03a0ae047fdf0038aae6c9b1385970cabccc7ee1
 php run.php global-mars
 ```
 
-When running many scenarios on the free tier, pause if the API reports HTTP 429.
+</details>
+
+If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
+
+[Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)
