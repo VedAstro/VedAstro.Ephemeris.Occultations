@@ -6,6 +6,16 @@ Find when the Moon passes in front of a planet or star. Search event dates, insp
 
 **[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Lunar-Occultation-Times-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
+## When will Mars disappear behind the Moon?
+
+A lunar occultation happens when the Moon moves across our line of sight to a more distant star or planet. Two observers can see the Moon against slightly different backgrounds. One may see Mars disappear behind the lunar limb while the other sees a close pass. [IOTA’s guide to timing disappearances and reappearances](https://occultations.org/observing/observing-basics/).
+
+### Planning an observing session
+
+Run the December 2022 Mars example to locate the event worldwide. Then add your observing latitude and longitude to the request JSON and repeat the search. Use the available local contacts to decide when to start recording. Maximum marks the closest alignment, while disappearance and reappearance are the moments an observer can time.
+
+For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
+
 ## 🚀 Run an example
 
 Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
